@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexTube - Premium YouTube Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glow-bg">
+        <div class="glow-circle glow-violet"></div>
+        <div class="glow-circle glow-blue"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">▲</span>
+                <span class="logo-text">ApexTube</span>
+                <span class="badge-premium">PRO</span>
+            </div>
+            <p class="subtitle">Download YouTube videos in pristine 1080p, 2K, and 4K quality instantly.</p>
+        </header>
+
+        <!-- Main Card -->
+        <main class="main-card">
+            <!-- URL Input Panel -->
+            <section class="panel input-panel">
+                <div class="input-group">
+                    <span class="input-icon">🔗</span>
+                    <input type="text" id="video-url" placeholder="Paste YouTube video link here..." autocomplete="off">
+                    <button id="btn-fetch" class="btn btn-primary">
+                        <span class="btn-text">Analyze Link</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </div>
+                <div id="error-message" class="error-box hidden"></div>
+            </section>
+
+            <!-- Video Info Panel (Hidden initially) -->
+            <section id="info-panel" class="panel info-panel hidden">
+                <div class="video-details-card">
+                    <div class="thumbnail-wrapper">
+                        <img id="video-thumbnail" src="" alt="Video Thumbnail">
+                        <span id="video-duration" class="duration-badge">00:00</span>
+                    </div>
+                    <div class="metadata">
+                        <h2 id="video-title" class="video-title">Video Title Placeholder</h2>
+                        <p id="video-channel" class="video-channel">Channel Name</p>
+                        
+                        <!-- Configuration Controls -->
+                        <div class="download-config">
+                            <div class="config-item">
+                                <label for="resolution-select">Target Resolution</label>
+                                <div class="select-wrapper">
+                                    <select id="resolution-select">
+                                        <option value="highest">Highest Available Quality</option>
+                                        <!-- Dynamically populated options -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="config-item">
+                                <label for="download-path">Save Folder</label>
+                                <input type="text" id="download-path" value="{{ default_dir }}">
+                            </div>
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="action-buttons">
+                            <button id="btn-download" class="btn btn-download">
+                                <span class="btn-text">Start Download</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Panel (Hidden initially) -->
+            <section id="progress-panel" class="panel progress-panel hidden">
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span id="progress-status" class="status-msg">Initiating download...</span>
+                        <span id="progress-percent" class="percent-msg">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="stat">
+                            <span class="stat-label">Speed</span>
+                            <span id="stat-speed" class="stat-value">0 KB/s</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">ETA</span>
+                            <span id="stat-eta" class="stat-value">--:--</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Downloaded</span>
+                            <span id="stat-downloaded" class="stat-value">0 MB / 0 MB</span>
+                        </div>
+                    </div>
+                    <div class="progress-actions">
+                        <button id="btn-cancel" class="btn btn-secondary">Cancel Download</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Completed Panel (Hidden initially) -->
+            <section id="completed-panel" class="panel completed-panel hidden">
+                <div class="success-card">
+                    <div class="success-icon">✓</div>
+                    <h2>Download Completed!</h2>
+                    <p id="success-message">Your video has been saved to your downloads folder.</p>
+                    <button id="btn-reset" class="btn btn-primary">Download Another Video</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>ApexTube operates locally on your machine. FFmpeg engine integration detected and active.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
